@@ -1,41 +1,41 @@
 # BOTC Fast Grimoire
 
 Storyteller Assistance Tool to help you focus on making the fun decisions.  
-***Currently Still In Progress: Can only run trouble brewing***
+**_Currently Still In Progress: Can only run trouble brewing_**
 
-## Installation
+## Building From Source
 
-Feel free to skip to step 3 if you already have rust installed. You can skip to step 4 if you already have trunk installed.
+First install the needed dependencies: `rustup` ,`cargo`, `trunk`, and `bun`.
+For a more detailed setup guide including dependencies see [INSTALLATION.md](./INSTALLATION.md).
 
-1. Install ```rustup```. You can view the documentation on how to do so [here](https://rust-lang.org/tools/install/)
-2. Use rustup to install cargo
-
-```shell
-rustup toolchain install
-```
-
-3. Use cargo to install ```trunk```. Run the following command or see additional ways to do so [on their website](https://trunkrs.dev/#install)
-
-```
-cargo install trunk
-```
-
-4. Clone the Repository
+Make sure to add web assembly as a compilation target.
 
 ```shell
-git clone https://github.com/Altakie/BOTC-Fast-Grimoire.git
+rustup target add wasm32-unknown-unknown
 ```
 
-5. Install tailwindcss any way you wish and modify [Trunk.toml](./Trunk.toml) to point to your binary of tailwind. Don't change any of the arguments to the command.
-6. Now you can just run
+Install tailwind as a dependency using bun.
 
 ```shell
+bun i
+```
+
+To build a wasm executable from source, run:
+
+```shell
+trunk build --release
+```
+
+The final files should be in the `dist/` directory. To use them simply run an http server from the directory.
+For example `python -m http.server`.
+
+Alternatively, you can just run:
+
+```
 trunk serve
 ```
 
 and you should be able to access the Storyteller Assistant at [localhost:8080](http://localhost:8080/)
-
-Apologies for the long setup process. Currently the project is in progress and I have not yet packaged it so it can be easily distributed. I plan to eventually have it hosted as a website as well, so anyone can access it.
 
 ## Currently Implemented Roles
 
@@ -60,14 +60,14 @@ Apologies for the long setup process. Currently the project is in progress and I
 - Butler
 - Drunk
 - Recluse
-- Saint (Currently in game but does nothing)
+- Saint
 
 ### Minions
 
 - Poisoner
 - Spy
 - Baron
-- Scarlet Woman (Currently placeholder implementation, can be used but not recommended)
+- Scarlet Woman
 
 ### Demons
 
@@ -75,8 +75,8 @@ Apologies for the long setup process. Currently the project is in progress and I
 
 ## Future Features
 
-- See [Requirements.md](./REQUIREMENTS.md) for planned features
+- See [REQUIREMENTS.md](./REQUIREMENTS.md) for planned features
 
 ## Known Bugs
 
-I'm waiting to implement testing until I have a more stable API, so for now I will be manually finding bugs and logging them in [Bugs.md](./BUGS.md)
+For known bugs see [BUGS.md](./BUGS.md)
