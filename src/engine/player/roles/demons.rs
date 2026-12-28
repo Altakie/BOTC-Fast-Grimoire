@@ -1,3 +1,5 @@
+use leptos::leptos_dom::logging::console_error;
+
 use crate::ChangeRequest;
 use crate::engine::change_request::{FilterFuncPtr, StateChangeFuncPtr, check_len};
 use crate::engine::player::roles::Roles;

@@ -211,7 +211,7 @@ impl Role for ScarletWoman {
                 let source_player_index = event_listener_state.source_player_index;
                 // state.set_win_condition(state.get_player(source_player_index));
 
-                state.change_request_queue.push_back(
+                state.change_request_queue.push_front(
                     ChangeRequest::new_builder(ChangeType::NoStoryteller, String::new())
                         .state_change_func(StateChangeFuncPtr::new(move |state, _| {
                             let swap_data = (state.step, state.day_num);
@@ -233,7 +233,7 @@ impl Role for ScarletWoman {
                     state.get_player(death_event.player_index).role.to_string();
                 state
                     .change_request_queue
-                    .push_back(ChangeRequest::new_builder(
+                    .push_front(ChangeRequest::new_builder(
                         ChangeType::Display,
                         format!("The Scarletwoman becomes the {}", dead_player_string),
                     ));
@@ -279,7 +279,10 @@ mod test {
         let cr = poisoner_role.night_ability(poisoner_index, &state).unwrap();
 
         let args = ChangeArgs::PlayerIndices(vec![target_index]);
-        cr.state_change_func.unwrap().call(&mut state, args).unwrap();
+        cr.state_change_func
+            .unwrap()
+            .call(&mut state, args)
+            .unwrap();
 
         let statuses = state.get_player(target_index).get_statuses();
         let poison_status = statuses
@@ -547,7 +550,10 @@ mod test {
             "Scarlet Woman should become the Imp"
         );
         assert_eq!(
-            state.get_player(scarlet_index).role.get_true_character_type(),
+            state
+                .get_player(scarlet_index)
+                .role
+                .get_true_character_type(),
             CharacterType::Demon
         );
     }
